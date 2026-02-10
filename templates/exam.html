@@ -1,0 +1,9 @@
+<form method="post">
+{% for q in questions %}
+<p>{{ q[1] }}</p>
+<input type="radio" name="{{q[0]}}" value="{{q[2]}}">{{q[2]}}<br>
+<input type="radio" name="{{q[0]}}" value="{{q[3]}}">{{q[3]}}<br>
+<input type="radio" name="{{q[0]}}" value="{{q[4]}}">{{q[4]}}<br>
+{% endfor %}
+<button>Submit</button>
+</form>

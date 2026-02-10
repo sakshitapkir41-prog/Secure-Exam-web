@@ -1,0 +1,36 @@
+import sqlite3
+db = sqlite3.connect("database.db")
+cur = db.cursor()
+
+cur.execute("CREATE TABLE users(username TEXT, password TEXT)")
+cur.execute("""
+CREATE TABLE questions(
+id INTEGER PRIMARY KEY,
+q TEXT,
+a TEXT,
+b TEXT,
+c TEXT,
+ans TEXT
+)
+""")
+
+# Sample encrypted questions
+from Crypto.Cipher import AES
+from Crypto.Random import get_random_bytes
+import base64
+
+key = get_random_bytes(16)
+
+def enc(t):
+    cipher = AES.new(key, AES.MODE_EAX)
+    ct, tag = cipher.encrypt_and_digest(t.encode())
+    return base64.b64encode(cipher.nonce + ct).decode()
+
+cur.execute("INSERT INTO questions VALUES (1,?,?,?,?,?)",
+            (enc("What is phishing?"),
+             enc("Virus"),
+             enc("Fake website"),
+             enc("Firewall"),
+             enc("Fake website")))
+db.commit()
+db.close()
